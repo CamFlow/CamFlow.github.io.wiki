@@ -1,0 +1,121 @@
+CamFlow is a Linux Security Modules (LSMs) designed to capture data provenance for the purpose of system audit. CamFlow can stack with existing security modules such as SELinux.
+
+## Installing CamFlow
+
+There is two options to install CamFlow building the kernel on the local machine or use [vagrant](https://www.vagrantup.com/) to setup a virtual machine.
+
+### Building on target machine
+
+#### Dependencies
+
+First we need to install the dependencies required to build our kernel.
+
+##### Fedora
+
+```
+sudo dnf groupinstall 'Development Tools'
+sudo dnf install ncurses-devel cmake clang gcc-c++ wget git openssl-devel zlib patch mosquitto
+```
+
+##### Ubuntu
+
+```
+sudo apt-get -y install build-essential
+sudo apt-get -y install libncurses-dev cmake clang g++ wget git libssl-dev bc nano patch mosquitto
+```
+
+#### Building and Installing the kernel
+
+We first need to clone the `camflow-install` repository:
+
+```
+git clone https://github.com/CamFlow/camflow-install
+```
+
+We then get the installation started:
+```
+cd camflow-install
+make all
+```
+
+This will build and install the CamFlow Linux Security Modules as well as the userspace tools. The whole installation procedure may take a huge amount of time. The installation process may ask for root password.
+
+The kernel configuration derives from the configuration currently present on the system where you run the build. Early in the build process you will be presented with a GUI to customise the kernel configuration. If you are not sure what to do not modify the configuration.
+
+For the installation process to take effect you need to reboot the machine.
+
+```
+sudo reboot now
+```
+
+### Setting up a vagrant virtual machine
+
+Using a vagrant virtual machine is much simpler. First you need to install [vagrant](https://www.vagrantup.com/docs/installation/) and [virtualbox](https://www.virtualbox.org/manual/ch02.html).
+
+On ubuntu, for example, that can be done as follow:
+```
+sudo apt-get install virtualbox
+sudo apt-get install vagrant
+```
+
+Once those two dependencies are installed, we have to do the following:
+```
+git clone https://github.com/CamFlow/vagrant.git
+cd ./vagrant/basic-fedora
+vagrant plugin install vagrant-vbguest
+vagrant up
+```
+
+## Configuring provenance capture
+
+
+The CamFlow kernel configuration can be found at `/etc/camflow.ini`. Follow an example configuration:
+
+```
+[provenance]
+;unique identifier for the machine, use hostid if set to 0
+machine_id=0
+;enable provenance capture
+enabled=true
+;record provenance of all kernel object
+all=false
+;set opaque file
+opaque=/usr/bin/bash
+;set tracked file
+;tracked=/home/thomas/test.o
+;propagate=/home/thomas/test.o
+node_filter=directory
+node_filter=inode_unknown
+node_filter=char
+;relation_filter=mmap_write
+propagate_node_filter=directory
+propagate_node_filter=char
+propagate_node_filter=inode_unknown
+
+[ipv4−egress]
+; track and propagate on any connection operation on port 80 or 404
+;propagate=0.0.0.0/0:80
+;propagate=0.0.0.0/0:404
+
+[ipv4−ingress]
+; track and propagate on any bind operation
+;propagate = 0.0.0.0/0:0
+```
+
+## Configuration provenance publication
+
+The file `/etc/camflow-service.ini` allows to modify the configuration of the provenance publication service. The service need to be restarted for a new configuration to be applied (through `systemctl restart camflow-provenance.service`).
+
+``` INI
+[general]
+; output=mqtt
+output=log
+log=/tmp/audit.log
+
+[mqtt]
+address=m12.cloudmqtt.com:17065
+username=camflow
+password=test
+; message delivered: 0 at most once, 1 at least once, 2 exactly once
+qos=2
+```
