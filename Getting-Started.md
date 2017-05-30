@@ -12,14 +12,14 @@ First we need to install the dependencies required to build our kernel.
 
 ##### Fedora
 
-```
+``` BASH
 sudo dnf groupinstall 'Development Tools'
 sudo dnf install ncurses-devel cmake clang gcc-c++ wget git openssl-devel zlib patch mosquitto
 ```
 
 ##### Ubuntu
 
-```
+``` BASH
 sudo apt-get -y install build-essential
 sudo apt-get -y install libncurses-dev cmake clang g++ wget git libssl-dev bc nano patch mosquitto
 ```
@@ -28,12 +28,12 @@ sudo apt-get -y install libncurses-dev cmake clang g++ wget git libssl-dev bc na
 
 We first need to clone the `camflow-install` repository:
 
-```
+``` BASH
 git clone https://github.com/CamFlow/camflow-install
 ```
 
 We then get the installation started:
-```
+``` BASH
 cd camflow-install
 make all
 ```
@@ -44,7 +44,7 @@ The kernel configuration derives from the configuration currently present on the
 
 For the installation process to take effect you need to reboot the machine.
 
-```
+``` BASH
 sudo reboot now
 ```
 
@@ -53,13 +53,13 @@ sudo reboot now
 Using a vagrant virtual machine is much simpler. First you need to install [vagrant](https://www.vagrantup.com/docs/installation/) and [virtualbox](https://www.virtualbox.org/manual/ch02.html).
 
 On ubuntu, for example, that can be done as follow:
-```
+``` BASH
 sudo apt-get install virtualbox
 sudo apt-get install vagrant
 ```
 
 Once those two dependencies are installed, we have to do the following:
-```
+``` BASH
 git clone https://github.com/CamFlow/vagrant.git
 cd ./vagrant/basic-fedora
 vagrant plugin install vagrant-vbguest
@@ -71,7 +71,7 @@ vagrant up
 
 The CamFlow kernel configuration can be found at `/etc/camflow.ini`. Follow an example configuration:
 
-```
+``` INI
 [provenance]
 ;unique identifier for the machine, use hostid if set to 0
 machine_id=0
