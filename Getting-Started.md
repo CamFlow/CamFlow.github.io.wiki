@@ -4,7 +4,29 @@ CamFlow is a Linux Security Modules (LSMs) designed to capture data provenance f
 
 There is two options to install CamFlow building the kernel on the local machine or use [vagrant](https://www.vagrantup.com/) to setup a virtual machine.
 
-### Building on target machine
+### Installation via the package manager
+
+The quickest way to install CamFlow is through the packages hosted on [packagecloud](https://packagecloud.io/camflow/provenance). For now only Fedora 25 is supported. The installation process is really simple
+
+``` BASH
+curl -s https://packagecloud.io/install/repositories/camflow/provenance/script.rpm.sh | sudo bash
+sudo dnf install camflow-0.3.2-1.x86_64
+```
+
+Next we need to activate the two CamFlow service:
+
+``` BASH
+sudo systemctl enable camflow-config.service
+sudo systemctl enable camflow-provenance.service
+```
+
+After reboot you should be ready to use CamFlow.
+
+``` BASH
+sudo reboot now
+```
+
+### Building from source
 
 #### Dependencies
 
