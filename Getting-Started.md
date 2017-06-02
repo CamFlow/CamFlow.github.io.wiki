@@ -13,14 +13,14 @@ curl -s https://packagecloud.io/install/repositories/camflow/provenance/script.r
 sudo dnf install camflow
 ```
 
-Next we need to activate the two CamFlow service:
+Next we need to activate the two CamFlow services:
 
 ``` BASH
 sudo systemctl enable camflow-config.service
 sudo systemctl enable camflow-provenance.service
 ```
 
-After reboot you should be ready to use CamFlow.
+After reboot we should be ready to use CamFlow.
 
 ``` BASH
 sudo reboot now
