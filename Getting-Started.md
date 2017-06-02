@@ -124,7 +124,7 @@ propagate_node_filter=inode_unknown
 ;propagate = 0.0.0.0/0:0
 ```
 
-## Configuration provenance publication
+## Configuring provenance publication
 
 The file `/etc/camflow-service.ini` allows to modify the configuration of the provenance publication service. The service need to be restarted for a new configuration to be applied (through `systemctl restart camflow-provenance.service`).
 
