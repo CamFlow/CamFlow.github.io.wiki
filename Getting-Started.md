@@ -16,8 +16,8 @@ sudo dnf install camflow
 Next we need to activate the two CamFlow services:
 
 ``` BASH
-sudo systemctl enable camflow-config.service
-sudo systemctl enable camflow-provenance.service
+sudo systemctl enable camconfd.service
+sudo systemctl enable camflowd.service
 ```
 
 After reboot we should be ready to use CamFlow.
