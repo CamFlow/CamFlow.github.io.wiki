@@ -122,6 +122,12 @@ propagate_node_filter=inode_unknown
 [ipv4−ingress]
 ; track and propagate on any bind operation
 ;propagate = 0.0.0.0/0:0
+
+[user]
+;track=vagrant
+
+[group]
+;propagate=docker
 ```
 
 See [there](https://github.com/CamFlow/CamFlow.github.io/wiki/Edge-types) for a complete list of edge type, and [here]() for a complete list of vertex type.
