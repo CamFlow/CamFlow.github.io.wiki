@@ -1,6 +1,6 @@
 Description of the types of edges currently supported. In doubt, refer to the following [file](https://github.com/CamFlow/camflow-dev/blob/dev/include/uapi/linux/provenance_types.h).
 
-**string in configuration file/CLI** | **defined in #include<linux/provenance.h>** | description | prov type |
+**string in configuration file/CLI** | **defined in #include<linux/provenance_types.h>** | description | prov type |
 |------------------------------------|---------------------------------------------| ------------|-----------|
 **unknown**|**RL_UNKNOWN**| used as default value should normally not appear |undefined
 **perm_read**|**RL_PERM_READ**| read permission check| used
