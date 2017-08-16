@@ -3,6 +3,10 @@ Description of the type of edges currently supported. In doubt, refer to the fol
 **string in configuration file/CLI** | **defined in #include<linux/provenance.h>** | description | prov type |
 |------------------------------------|---------------------------------------------| ------------|-----------|
 **unknown**|**RL_UNKNOWN**| used as default value should normally not appear |undefined
+**perm_read**|**RL_PERM_READ**| read permission check| used
+**perm_write**|**RL_PERM_WRITE**| write permission check| used
+**perm_exec**|**RL_PERM_EXEC**| exec permission check| used
+**search**|**RL_SEARCH**| search permission check (i.e. exec on directory)| used
 **write**|**RL_WRITE**| write information to an object | generatedBy
 **read**|**RL_READ**| read information from an object| used
 **create**|**RL_CREATE**| create a new object| generatedBy
@@ -17,45 +21,35 @@ Description of the type of edges currently supported. In doubt, refer to the fol
 **connect**|**RL_CONNECT**| socket connect| generatedBy
 **listen**|**RL_LISTEN**| socket listen| generatedBy
 **accept**|**RL_ACCEPT**| socket accept| used
+**accept_socket**|**RL_ACCEPT_SOCKET**| socket accept | derived from
 **open**|**RL_OPEN**| file open| used
 **link**|**RL_LINK**| file link| generatedBy
+**read_link**|**RL_READLINK**| read link| used
 **setattr**|**RL_SETATTR**| file set attribute (process to inode)| generatedBy
 **setattr_inode**|**RL_SETATTR_INODE**| file set attribute (inode to attribute)| derivedFrom
 **getattr**|**RL_GETATTR**| file get attribute| used
 **setxattr**|**RL_SETXATTR**| file set extended attribute (process to inode) | generatedBy
 **setxattr_inode**|**RL_SETXATTR_INODE**| file set extended attribute (inode to attribute) | derivedFrom
-**getxattr**|**RL_GETXATTR**| file set extended attribute (process to inode) | used
-**getxattr_inode**|**RL_GETXATTR_INODE**| file set extended attribute (inode to attribute) | derivedFrom
-
-
-static const char RL_STR_VERSION []               = "version_entity";
-static const char RL_STR_ACCEPT_SOCKET []         = "accept_socket";
-static const char RL_STR_SETXATTR []              = "setxattr";
-static const char RL_STR_SETXATTR_INODE []        = "setxattr_inode";
-static const char RL_STR_RMVXATTR []              = "removexattr";
-static const char RL_STR_RMVXATTR_INODE []        = "removexattr_inode";
-static const char RL_STR_NAMED []                 = "named";
-static const char RL_STR_NAMED_PROCESS []         = "named_process";
-static const char RL_STR_EXEC []                  = "exec";
-static const char RL_STR_EXEC_PROCESS []          = "exec_process";
-static const char RL_STR_CLONE []                 = "clone";
-static const char RL_STR_VERSION_PROCESS []       = "version_activity";
-static const char RL_STR_SEARCH []                = "search";
-static const char RL_STR_GETXATTR []              = "getxattr";
-static const char RL_STR_GETXATTR_INODE []        = "getxattr_inode";
-static const char RL_STR_LSTXATTR []              = "listxattr";
-static const char RL_STR_READLINK []              = "readlink";
-static const char RL_STR_SND []                   = "send";
-static const char RL_STR_SND_PACKET []            = "send_packet";
-static const char RL_STR_SND_UNIX []              = "send_unix";
-static const char RL_STR_RCV []                   = "receive";
-static const char RL_STR_RCV_PACKET []            = "receive_packet";
-static const char RL_STR_RCV_UNIX []              = "receive_unix";
-static const char RL_STR_PERM_READ[]              = "perm_read";
-static const char RL_STR_PERM_WRITE[]             = "perm_write";
-static const char RL_STR_PERM_EXEC[]              = "perm_exec";
-static const char RL_STR_TERMINATE_PROCESS[]      = "terminate";
-static const char RL_STR_CLOSED[]						      = "closed";
-static const char RL_STR_ARG[]						        = "arg";
-"env";
-"log";
+**getxattr**|**RL_GETXATTR**| file get extended attribute (process to inode) | used
+**getxattr_inode**|**RL_GETXATTR_INODE**| file get extended attribute (inode to attribute) | derivedFrom
+**removexattr**|**RL_RMVXATTR**| file remove extended attribute (process to inode) | generatedBy
+**removexattr_inode**|**RL_RMVXATTR_INODE**| file remove extended attribute (inode to attribute) | derivedFrom
+**listxattr**|**RL_LSTXATTR**| list xattr | used
+**version_entity**|**RL_VERSION**| entity state version relation | derivedFrom
+**version_activity**|**RL_VERSION_PROCESS**| process state version relation| informedBy
+**named**|**RL_NAMED**| file name | derivedFrom
+**named_process**|**RL_NAMED_PROCESS**| process name | used
+**exec**|**RL_EXEC**| process exec (inode to process)| used
+**exec_process**|**RL_EXEC_PROCESS**| old "process" to "new" process| informedBy
+**clone**|**RL_CLONE**| process clone| informedBy
+**send**|**RL_SND**| socket send (process to inode)| generatedBy
+**send_unix**|**RL_SND_UNIX**| unix socket send (process to inode)| generatedBy
+**send_packet**|**RL_SND_PACKET**| socket send (inode to packet)| derivedFrom
+**receive**|**RL_RCV**| socket receive (inode to process)| used
+**receive_unix**|**RL_RCV_UNIX**| unix socket receive(inode to process)| used
+**receive_packet**|**RL_RCV_PACKET**| socket receive (packet to inode)| derivedFrom
+**terminate**|**RL_TERMINATE_PROCESS**| process terminated (structure freed in kernel) | informedBy
+**closed**|**RL_CLOSED**| inode was freed| derivedFrom
+**arg**|**RL_ARG**| argument to process | used
+**env**|**RL_ENV**| environment variable to process| used
+**log**|**RL_LOG**| attach log to process | used
