@@ -138,6 +138,8 @@ The file `/etc/camflowd.ini` allows to modify the configuration of the provenanc
 
 ``` INI
 [general]
+; used for test and debug purpose
+; output=null
 ; output=mqtt
 output=log
 log=/tmp/audit.log
