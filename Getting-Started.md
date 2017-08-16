@@ -124,6 +124,8 @@ propagate_node_filter=inode_unknown
 ;propagate = 0.0.0.0/0:0
 ```
 
+See [there](https://github.com/CamFlow/CamFlow.github.io/wiki/Edge-types) for a complete list of edge type, and [here]() for a complete list of vertex type.
+
 ## Configuring provenance publication
 
 The file `/etc/camflowd.ini` allows to modify the configuration of the provenance publication service. The service need to be restarted for a new configuration to be applied (through `systemctl restart camflowd.service`).
