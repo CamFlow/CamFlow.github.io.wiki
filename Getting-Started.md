@@ -130,7 +130,7 @@ propagate_node_filter=inode_unknown
 ;propagate=docker
 ```
 
-See [there](https://github.com/CamFlow/CamFlow.github.io/wiki/Edge-types) for a complete list of edge type, and [here]() for a complete list of vertex type.
+See [there](https://github.com/CamFlow/CamFlow.github.io/wiki/Edge-types) for a complete list of edge type, and [here](https://github.com/CamFlow/CamFlow.github.io/wiki/Vertex-types) for a complete list of vertex type.
 
 ## Configuring provenance publication
 
