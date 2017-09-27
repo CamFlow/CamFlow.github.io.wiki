@@ -83,9 +83,13 @@ sudo apt-get install vagrant
 Once those two dependencies are installed, we have to do the following:
 ``` BASH
 git clone https://github.com/CamFlow/vagrant.git
-cd ./vagrant/basic-fedora
+cd ./vagrant/rpm
 vagrant plugin install vagrant-vbguest
 vagrant up
+# we reboot after the provision
+vagrant halt
+vagrant up
+# at boot ensure in the kernel selection screen, ensure camflow kernel is picked
 ```
 
 **Note:** you want to keep your version of virtualbox up to date (you can download the latest version from [their website](https://www.virtualbox.org/wiki/Downloads)). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during the provision.
