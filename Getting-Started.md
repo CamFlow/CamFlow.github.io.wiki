@@ -6,7 +6,7 @@ There is two options to install CamFlow building the kernel on the local machine
 
 ### Installation via the package manager
 
-The quickest way to install CamFlow is through the packages hosted on [packagecloud](https://packagecloud.io/camflow/provenance). For now only Fedora 25 is supported. The installation process is really simple
+The quickest way to install CamFlow is through the packages hosted on [packagecloud](https://packagecloud.io/camflow/provenance). For now only Fedora 26 is supported. The installation process is really simple
 
 ``` BASH
 curl -s https://packagecloud.io/install/repositories/camflow/provenance/script.rpm.sh | sudo bash
