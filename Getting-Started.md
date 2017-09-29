@@ -89,8 +89,10 @@ vagrant up
 # we reboot after the provision
 vagrant halt
 vagrant up
-# at boot ensure in the kernel selection screen, ensure camflow kernel is picked
 ```
+
+When booting a VM, ensure that CamFlow kernel is picked in the [GRUB](https://www.gnu.org/software/grub/) menu:
+![Select CamFlow kernel in the grub menu](http://camflow.org/img/grub.png)
 
 **Note:** you want to keep your version of virtualbox up to date (you can download the latest version from [their website](https://www.virtualbox.org/wiki/Downloads)). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during the provision.
 
