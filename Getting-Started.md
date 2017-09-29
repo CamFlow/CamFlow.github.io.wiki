@@ -94,7 +94,7 @@ vagrant up
 When booting a VM, ensure that CamFlow kernel is picked in the [GRUB](https://www.gnu.org/software/grub/) menu:
 ![Select CamFlow kernel in the grub menu](http://camflow.org/img/grub.png)
 
-**Note:** you want to keep your version of virtualbox up to date (you can download the latest version from [their website](https://www.virtualbox.org/wiki/Downloads)). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during the provision.
+**Note:** some Linux distributions ship very outdated version of VirtualBox, it is recommended to use the most recent version. It can be downloaded from [their website](https://www.virtualbox.org/wiki/Downloads). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during provision.
 
 ## Configuring provenance capture
 
