@@ -80,6 +80,8 @@ sudo apt-get install virtualbox
 sudo apt-get install vagrant
 ```
 
+**Note:** some Linux distributions ship very outdated version of VirtualBox, it is recommended to use the most recent version. It can be downloaded from [their website](https://www.virtualbox.org/wiki/Downloads). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during provision.
+
 Once those two dependencies are installed, we have to do the following:
 ``` BASH
 git clone https://github.com/CamFlow/vagrant.git
@@ -93,8 +95,6 @@ vagrant up
 
 When booting a VM, ensure that CamFlow kernel is picked in the [GRUB](https://www.gnu.org/software/grub/) menu:
 ![Select CamFlow kernel in the grub menu](http://camflow.org/img/grub.png)
-
-**Note:** some Linux distributions ship very outdated version of VirtualBox, it is recommended to use the most recent version. It can be downloaded from [their website](https://www.virtualbox.org/wiki/Downloads). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during provision.
 
 ## Configuring provenance capture
 
