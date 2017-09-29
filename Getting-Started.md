@@ -93,7 +93,7 @@ vagrant halt
 vagrant up
 ```
 
-When booting a VM, ensure that CamFlow kernel is picked in the [GRUB](https://www.gnu.org/software/grub/) menu:
+When booting a VM after successful provision, ensure that CamFlow kernel is picked in the [GRUB](https://www.gnu.org/software/grub/) menu:
 ![Select CamFlow kernel in the grub menu](http://camflow.org/img/grub.png)
 
 ## Configuring provenance capture
