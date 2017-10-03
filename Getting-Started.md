@@ -1,12 +1,12 @@
-CamFlow is a Linux Security Modules (LSMs) designed to capture data provenance for the purpose of system audit. CamFlow can stack with existing security modules such as SELinux.
+CamFlow is a Linux Security Module (LSM) designed to capture data provenance for the purpose of system audit. CamFlow can stack with existing security modules such as SELinux.
 
 ## Installing CamFlow
 
-There is two options to install CamFlow building the kernel on the local machine or use [vagrant](https://www.vagrantup.com/) to setup a virtual machine.
+There are two options to install CamFlow: (1) building the kernel on the local machine; or (2) use [vagrant](https://www.vagrantup.com/) to set up a virtual machine.
 
-### Installation via the package manager
+### 1. Installation via the package manager
 
-The quickest way to install CamFlow is through the packages hosted on [packagecloud](https://packagecloud.io/camflow/provenance). For now only Fedora 26 is supported. The installation process is really simple
+The quickest way to install CamFlow is through the packages hosted on [packagecloud](https://packagecloud.io/camflow/provenance). For now, only Fedora 26 is supported. The installation process is really simple
 
 ``` BASH
 curl -s https://packagecloud.io/install/repositories/camflow/provenance/script.rpm.sh | sudo bash
@@ -60,9 +60,9 @@ cd camflow-install
 make all
 ```
 
-This will build and install the CamFlow Linux Security Modules as well as the userspace tools. The whole installation procedure may take a huge amount of time. The installation process may ask for root password.
+This will build and install the CamFlow Linux Security Module as well as the userspace tools. The whole installation procedure may take a huge amount of time. The installation process may ask for root password.
 
-The kernel configuration derives from the configuration currently present on the system where you run the build. Early in the build process you will be presented with a GUI to customise the kernel configuration. If you are not sure what to do not modify the configuration.
+The kernel configuration derives from the configuration currently present on the system where you run the build. Early in the build process you will be presented with a GUI to customise the kernel configuration. If you are not sure what to do, do not modify the configuration.
 
 For the installation process to take effect you need to reboot the machine.
 
@@ -70,36 +70,47 @@ For the installation process to take effect you need to reboot the machine.
 sudo reboot now
 ```
 
-### Setting up a vagrant virtual machine
+### 2. Setting up a vagrant virtual machine
 
 Using a vagrant virtual machine is much simpler. First you need to install [vagrant](https://www.vagrantup.com/docs/installation/) and [virtualbox](https://www.virtualbox.org/manual/ch02.html).
 
-On ubuntu, for example, that can be done as follow:
+On Ubuntu, for example, that can be done as follows:
 ``` BASH
 sudo apt-get install virtualbox
 sudo apt-get install vagrant
 ```
 
-**Note:** some Linux distributions ship very outdated version of VirtualBox, it is recommended to use the most recent version. It can be downloaded from [their website](https://www.virtualbox.org/wiki/Downloads). Outdated version, and host/guest version mismatch is known to cause all sort of troubles during provision.
+**Note:** Some Linux distributions ship very outdated version of VirtualBox. It is recommended to use the most recent version. This can be downloaded from [their website](https://www.virtualbox.org/wiki/Downloads). Outdated versions, and host/guest version mismatch are known to cause all sorts of troubles during provisioning.
 
-Once those two dependencies are installed, we have to do the following:
+After the installations you will see some directories, for example:
+``` BASH
+vagrant, vagrant-master, virtualbox-5.1_5.1.28-117968~Ubuntu~xenial_amd64.deb
+```
+The vagrant directory contains:
+``` BASH
+LICENSE, README.md, basic-fedora, dev-fedora, docker-fedora, light, rpm
+```
+You will be working from the rpm directory, as shown in the code below.
+
+Once vagrant and virtualbox are installed, you have to install a Linux kernel in the virtualbox and then install the CamFlow LSM within it. This process is called "provisioning". After that, you must halt the execution in the virtualbox and select the new kernel that contains the CamFlow LSM:
+
 ``` BASH
 git clone https://github.com/CamFlow/vagrant.git
 cd ./vagrant/rpm
 vagrant plugin install vagrant-vbguest
 vagrant up
-# we reboot after the provision
+# we reboot after the provisioning
 vagrant halt
 vagrant up
 ```
 
-When booting a VM after successful provision, ensure that CamFlow kernel is picked in the [GRUB](https://www.gnu.org/software/grub/) menu:
+When booting a VM after successful provisioning, ensure that the CamFlow kernel is chosen in the [GRUB](https://www.gnu.org/software/grub/) menu:
 ![Select CamFlow kernel in the grub menu](http://camflow.org/img/grub.png)
 
 ## Configuring provenance capture
 
 
-The CamFlow kernel configuration can be found at `/etc/camflow.ini`. Follow an example configuration:
+The CamFlow kernel configuration can be found at `/etc/camflow.ini`. An example configuration follows:
 
 ``` INI
 [provenance]
@@ -142,7 +153,7 @@ See [there](https://github.com/CamFlow/CamFlow.github.io/wiki/Edge-types) for a 
 
 ## Configuring provenance collection
 
-The file `/etc/camflowd.ini` allows to modify the configuration of the provenance publication service. The service need to be restarted for a new configuration to be applied (through `systemctl restart camflowd.service`).
+The file `/etc/camflowd.ini` allows you to modify the configuration of the provenance publication service. The service needs to be restarted for a new configuration to be applied (through `systemctl restart camflowd.service`).
 
 ``` INI
 [general]
@@ -159,4 +170,4 @@ password=test
 ; message delivered: 0 at most once, 1 at least once, 2 exactly once
 qos=2
 ```
-The output generated by CamFlow capture mechanism is described [here](https://github.com/CamFlow/CamFlow.github.io/wiki/JSON-output).
+The output generated by the CamFlow capture mechanism is described [here](https://github.com/CamFlow/CamFlow.github.io/wiki/JSON-output).
