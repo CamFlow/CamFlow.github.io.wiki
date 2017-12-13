@@ -120,33 +120,54 @@ machine_id=0
 enabled=true
 ;record provenance of all kernel object
 all=false
-;set opaque file
-opaque=/usr/bin/bash
-;set tracked file
-;tracked=/home/thomas/test.o
-;propagate=/home/thomas/test.o
 node_filter=directory
 node_filter=inode_unknown
 node_filter=char
-;relation_filter=mmap_write
-propagate_node_filter=directory
-propagate_node_filter=char
-propagate_node_filter=inode_unknown
+node_filter=envp
+; propagate_node_filter=directory
+relation_filter=sh_read
+relation_filter=sh_write
+; propagate_relation_filter=write
+
+[compression]
+; enable node compression
+node=true
+edge=true
+
+[file]
+;set opaque file
+opaque=/usr/bin/bash
+;set tracked file
+;track=/home/thomas/test.o
+;propagate=/home/thomas/test.o
 
 [ipv4−egress]
-; track and propagate on any connection operation on port 80 or 404
 ;propagate=0.0.0.0/0:80
 ;propagate=0.0.0.0/0:404
+;record exchanged with local server
+;record=127.0.0.1/32:80
 
 [ipv4−ingress]
-; track and propagate on any bind operation
-;propagate = 0.0.0.0/0:0
+;propagate=0.0.0.0/0:80
+;propagate=0.0.0.0/0:404
+;record exchanged with local server
+;record=127.0.0.1/32:80
+
 
 [user]
 ;track=vagrant
+;propagate=vagrant
+;opaque=vagrant
 
 [group]
-;propagate=docker
+;track=vagrant
+;propagate=vagrant
+;opaque=vagrant
+
+[secctx]
+;track=system_u:object_r:bin_t:s0
+;propagate=system_u:object_r:bin_t:s0
+;opaque=system_u:object_r:bin_t:s0
 ```
 
 See [there](https://github.com/CamFlow/CamFlow.github.io/wiki/Edge-types) for a complete list of edge types, and [here](https://github.com/CamFlow/CamFlow.github.io/wiki/Vertex-types) for a complete list of vertex types.
